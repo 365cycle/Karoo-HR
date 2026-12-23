@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="nl.cycle365.hr" android:versionCode="11" android:versionName="1.9.1">
+    <!-- Target 25: matches the Karoo 2's Android 8 without needing Google libraries. -->
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="25" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <!-- Android requires location permission to scan for Bluetooth sensors. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <application android:label="@string/app_name" android:icon="@drawable/ic_app"
+        android:allowBackup="true" android:theme="@style/App">
+        <activity android:name=".BoardActivity" android:theme="@style/Board" android:exported="true"
+            android:launchMode="singleTop" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".RunnersActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ScanActivity" android:screenOrientation="portrait" />
+        <activity android:name=".EditActivity" android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".LicenseActivity" android:screenOrientation="portrait" />
+        <service android:name=".HubService" android:exported="false" />
+        <service android:name=".PackExtension" android:exported="true">
+            <intent-filter>
+                <action android:name="io.hammerhead.karooext.KAROO_EXTENSION" />
+            </intent-filter>
+            <meta-data android:name="io.hammerhead.karooext.EXTENSION_INFO"
+                android:resource="@xml/extension_info" />
+        </service>
+        <!-- Where the Karoo looks for the latest version. -->
+        <meta-data android:name="io.hammerhead.karooext.MANIFEST_URL"
+            android:value="https://github.com/365cycle/Karoo-HR/releases/latest/download/manifest.json" />
+    </application>
+</manifest>

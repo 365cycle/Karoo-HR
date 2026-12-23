@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">365cycle HR</string>
+    <string name="field_name">365cycle heart rates</string>
+    <string name="field_desc">Heart rate and zone of every runner</string>
+    <!-- Settings screens: white, like the Karoo's own. -->
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#0DBA75</item>
+    </style>
+    <!-- The board: like a ride page. -->
+    <style name="Board" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ride_background</item>
+        <item name="android:statusBarColor">@color/ride_background</item>
+    </style>
+    <color name="ride_background">#484848</color>
+</resources>

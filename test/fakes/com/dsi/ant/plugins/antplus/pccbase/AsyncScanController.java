@@ -1,0 +1,2 @@
+package com.dsi.ant.plugins.antplus.pccbase;
+import com.dsi.ant.plugins.antplus.pcc.defines.*; public class AsyncScanController<T>{public Runnable c; public void closeScanController(){c.run();} public interface IAsyncScanResultReceiver{void onSearchStopped(RequestAccessResult r);void onSearchResult(AsyncScanResultDeviceInfo d);} public static class AsyncScanResultDeviceInfo{int n;public AsyncScanResultDeviceInfo(int n){this.n=n;}public int getAntDeviceNumber(){return n;}public String getDeviceDisplayName(){return "HRM "+n;}}}

@@ -1,0 +1,9 @@
+# Private signing key: whoever has it can publish updates in your name.
+*.keystore
+build/
+*.apk
+# Attached to the GitHub release instead.
+release/
+*.idsig
+# Copied from LICENSE by build.sh.
+src/main/assets/LICENSE.txt

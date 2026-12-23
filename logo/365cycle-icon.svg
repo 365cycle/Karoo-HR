@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+  <title id="t">365cycle</title>
+  <desc id="d">Small version: 365 in front of four heart rate zone colours</desc>
+  <!-- Heart rate zones 2 to 5 -->
+  <rect x="36" y="36" width="214" height="214" rx="28" fill="#60EEB2"><title>Zone 2</title></rect>
+  <rect x="262" y="36" width="214" height="214" rx="28" fill="#FFF500"><title>Zone 3</title></rect>
+  <rect x="36" y="262" width="214" height="214" rx="28" fill="#FB8C65"><title>Zone 4</title></rect>
+  <rect x="262" y="262" width="214" height="214" rx="28" fill="#D60404"><title>Zone 5</title></rect>
+  <!-- Bar -->
+  <rect x="8" y="142" width="496" height="228" fill="#FFFFFF" stroke="#BB1E10" stroke-width="12"/>
+  <g transform="translate(-37 72) scale(1.01)" fill="none" stroke="#BB1E10" stroke-width="34" stroke-linejoin="round">
+    <path d="M116,130C129,121 144,117 163,117C190,117 206,128 206,147C206,169 189,182 162,182H143M162,182C194,182 208,196 208,217C208,239 190,251 162,251C143,251 125,247 110,238"/>
+    <path d="M343,131C331,121 319,117 305,117C273,117 256,145 256,190C256,232 270,251 298,251C322,251 338,237 338,217C338,196 322,183 299,183C279,183 263,193 257,208"/>
+    <path d="M471,118H388L384,179C394,175 405,174 415,174C445,174 461,188 461,212C461,237 441,251 413,251C394,251 378,247 366,238"/>
+  </g>
+</svg>

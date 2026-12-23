@@ -1,0 +1,1 @@
+package android.bluetooth; public class BluetoothAdapter{public static BluetoothAdapter I=new BluetoothAdapter(); public boolean on=true; public android.bluetooth.le.BluetoothLeScanner s=new android.bluetooth.le.BluetoothLeScanner(); public boolean isEnabled(){return on;} public android.bluetooth.le.BluetoothLeScanner getBluetoothLeScanner(){return on?s:null;}}

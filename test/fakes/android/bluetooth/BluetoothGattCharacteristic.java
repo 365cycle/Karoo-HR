@@ -1,0 +1,1 @@
+package android.bluetooth; public class BluetoothGattCharacteristic{public byte[] v; public byte[] getValue(){return v;} public BluetoothGattDescriptor getDescriptor(java.util.UUID u){return new BluetoothGattDescriptor();}}
