@@ -21,7 +21,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * The data field on the ride pages. Speaks the karoo-ext protocol
+ * The data fields on the ride pages. Speaks the karoo-ext protocol
  * (github.com/hammerheadnav/karoo-ext, Apache 2.0) directly, so the app needs no libraries.
  */
 public final class PackExtension extends Service {
@@ -42,7 +42,8 @@ public final class PackExtension extends Service {
         if (f != null) f.stop();
     }
 
-    private final class Field implements Runnable {
+    /** A field on a ride page. Draws itself again whenever its content changes, at most once a second. */
+    private abstract class Field implements Runnable {
         final IHandler handler;
         final int width, height;
         final boolean preview;
@@ -58,8 +59,11 @@ public final class PackExtension extends Service {
             preview = config.optBoolean("preview", false);
         }
 
+        /** Everything that is on screen, as text. */
+        abstract String content();
+        abstract void draw(Canvas canvas);
+
         void start() {
-            if (!preview) HrHub.get(PackExtension.this).acquire(this);
             try {
                 Bundle b = new Bundle();
                 b.putString("value", "{\"type\":\"io.hammerhead.karooext.models.UpdateGraphicConfig\",\"showHeader\":false}");
@@ -71,18 +75,13 @@ public final class PackExtension extends Service {
             run();
         }
 
-        void stop() {
-            main.removeCallbacks(this);
-            HrHub.get(PackExtension.this).release(this);
-        }
+        void stop() { main.removeCallbacks(this); }
 
         @Override public void run() {
-            List<BoardRenderer.Tile> tiles = preview ? sample() : HrHub.get(PackExtension.this).tiles();
-            StringBuilder key = new StringBuilder();
-            for (BoardRenderer.Tile t : tiles) key.append(t.key()).append('\n');
-            if (!key.toString().equals(shown)) {
+            String content = content();
+            if (!content.equals(shown)) {
                 Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565);
-                renderer.draw(new Canvas(bitmap), width, height, tiles);
+                draw(new Canvas(bitmap));
                 RemoteViews views = new RemoteViews(getPackageName(), R.layout.field);
                 views.setImageViewBitmap(R.id.board, bitmap);
                 Bundle b = new Bundle();
@@ -90,18 +89,80 @@ public final class PackExtension extends Service {
                 b.putString("package", getPackageName());
                 try {
                     handler.onNext(b);
-                    shown = key.toString();
+                    shown = content;
                 } catch (RemoteException e) {
                     Log.w(TAG, "Could not update the field", e);
                 }
             }
             main.postDelayed(this, 1000);
         }
+    }
+
+    /** All runners. */
+    private final class BoardField extends Field {
+        private List<BoardRenderer.Tile> tiles;
+
+        BoardField(IHandler handler, JSONObject config) throws JSONException { super(handler, config); }
+
+        @Override void start() {
+            if (!preview) HrHub.get(PackExtension.this).acquire(this);
+            super.start();
+        }
+
+        @Override void stop() {
+            super.stop();
+            HrHub.get(PackExtension.this).release(this);
+        }
+
+        @Override String content() {
+            tiles = preview ? sample() : HrHub.get(PackExtension.this).tiles();
+            StringBuilder key = new StringBuilder();
+            for (BoardRenderer.Tile t : tiles) key.append(t.key()).append('\n');
+            return key.toString();
+        }
+
+        @Override void draw(Canvas canvas) { renderer.draw(canvas, width, height, tiles); }
 
         private List<BoardRenderer.Tile> sample() {
             return Arrays.asList(new BoardRenderer.Tile("Runner 1", 128, 2, ""),
                     new BoardRenderer.Tile("Runner 2", 146, 3, ""), new BoardRenderer.Tile("Runner 3", 171, 5, ""));
         }
+    }
+
+    /** One of the Karoo's own speeds, shown as minutes per kilometre. */
+    private final class PaceField extends Field {
+        private final String name;
+        private final PaceSource source;
+
+        PaceField(IHandler handler, JSONObject config, String name, String type, String field) throws JSONException {
+            super(handler, config);
+            this.name = name;
+            source = preview ? null : new PaceSource(PackExtension.this, main, type, field);
+        }
+
+        @Override void stop() {
+            super.stop();
+            if (source != null) source.close();
+        }
+
+        @Override String content() { return source == null ? "5:30" : source.pace(); }
+
+        @Override void draw(Canvas canvas) {
+            renderer.drawValue(canvas, width, height, "/km", name, content(), "88:88");
+        }
+    }
+
+    /** Null for a field this app does not have. */
+    private Field field(String type, IHandler h, JSONObject config) throws JSONException {
+        if ("board".equals(type)) return new BoardField(h, config);
+        // The momentary speed jumps around too much to run by, so pace uses the 5 second average.
+        if ("pace".equals(type))
+            return new PaceField(h, config, "Pace", "TYPE_5S_AVERAGE_SPEED_ID", "FIELD_5S_AVERAGE_SPEED_ID");
+        if ("pace-average".equals(type))
+            return new PaceField(h, config, "Avg pace", "TYPE_AVERAGE_SPEED_ID", "FIELD_AVERAGE_SPEED_ID");
+        if ("pace-lap".equals(type))
+            return new PaceField(h, config, "Lap pace", "TYPE_AVERAGE_SPEED_LAP_ID", "FIELD_AVERAGE_SPEED_ID");
+        return null;
     }
 
     private final IKarooExtension.Stub binder = new IKarooExtension.Stub() {
@@ -110,10 +171,10 @@ public final class PackExtension extends Service {
         @Override public void startView(final String id, final String typeId, final Bundle config, final IHandler h) {
             main.post(new Runnable() {
                 @Override public void run() {
-                    if (!"board".equals(typeId)) return;
                     close(id);
                     try {
-                        Field f = new Field(h, new JSONObject(config.getString("value", "")));
+                        Field f = field(typeId, h, new JSONObject(config.getString("value", "")));
+                        if (f == null) return;
                         fields.put(id, f);
                         f.start();
                     } catch (JSONException e) {

@@ -3,6 +3,12 @@
     <string name="app_name">365cycle HR</string>
     <string name="field_name">365cycle heart rates</string>
     <string name="field_desc">Heart rate and zone of every runner</string>
+    <string name="pace">Pace (min/km)</string>
+    <string name="pace_desc">Your pace now, as a 5 second average</string>
+    <string name="pace_average">Average pace (min/km)</string>
+    <string name="pace_average_desc">Average pace of this ride</string>
+    <string name="pace_lap">Lap pace (min/km)</string>
+    <string name="pace_lap_desc">Average pace of this lap</string>
     <!-- Settings screens: white, like the Karoo's own. -->
     <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@android:color/white</item>

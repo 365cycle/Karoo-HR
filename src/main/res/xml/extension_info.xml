@@ -2,4 +2,10 @@
 <ExtensionInfo id="cycle365hr" displayName="@string/app_name" icon="@drawable/ic_app" scansDevices="false">
     <DataType typeId="board" displayName="@string/field_name" description="@string/field_desc"
         graphical="true" icon="@drawable/ic_app" />
+    <DataType typeId="pace" displayName="@string/pace" description="@string/pace_desc"
+        graphical="true" icon="@drawable/ic_app" />
+    <DataType typeId="pace-average" displayName="@string/pace_average" description="@string/pace_average_desc"
+        graphical="true" icon="@drawable/ic_app" />
+    <DataType typeId="pace-lap" displayName="@string/pace_lap" description="@string/pace_lap_desc"
+        graphical="true" icon="@drawable/ic_app" />
 </ExtensionInfo>

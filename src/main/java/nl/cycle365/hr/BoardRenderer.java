@@ -80,41 +80,54 @@ final class BoardRenderer {
 
     private void tile(Canvas c, float x, float y, float w, float h, Tile t) {
         boolean live = t.bpm > 0;
+        box(c, x, y, w, h, live ? t.zone : 0, !live ? "" : t.zone == 0 ? "<Z1" : "Z" + t.zone, t.name,
+                live ? String.valueOf(t.bpm) : null, "888", t.note);
+    }
+
+    /** One value in a field of its own, such as the pace. Sized for widest, so digits do not jump around. */
+    void drawValue(Canvas c, int w, int h, String unit, String name, String value, String widest) {
+        c.drawColor(BACKGROUND);
+        paint.setTypeface(font);
+        paint.setStyle(Paint.Style.FILL);
+        float edge = Math.max(2, w / 120f) / 2;
+        box(c, edge, edge, w - edge * 2, h - edge * 2, 0, unit, name, value, widest, "");
+    }
+
+    /** Small texts at the top left and right, and below them a number, or a note when that is null. */
+    private void box(Canvas c, float x, float y, float w, float h, int zone, String left, String right,
+            String number, String widest, String note) {
         float radius = Math.min(20, Math.min(w, h) * 0.17f);
         RectF box = new RectF(x, y, x + w, y + h);
-        paint.setColor(live ? COLORS[t.zone] : BLACK);
+        paint.setColor(COLORS[zone]);
         c.drawRoundRect(box, radius, radius, paint);
-        if (!live || t.zone == 0) {
+        if (zone == 0) {
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(1);
             paint.setColor(EDGE);
             c.drawRoundRect(box, radius, radius, paint);
             paint.setStyle(Paint.Style.FILL);
         }
-        int ink = live ? ink(t.zone) : WHITE;
-        paint.setColor(ink);
+        paint.setColor(ink(zone));
 
-        // Name at the top right and the zone where the Karoo has its icon.
+        // Name at the top right and the zone or unit where the Karoo has its icon.
         float pad = Math.max(4, Math.min(w, h) * 0.08f);
         float label = Math.min(h * 0.26f, 32 + Math.max(0, w - 237) * 0.08f);
         label = Math.min(label, w * 0.2f);
         float base = y + h * 0.05f + pad * 0.7f + label * CAP;
         paint.setTextSize(label);
-        String zone = !live ? "" : t.zone == 0 ? "<Z1" : "Z" + t.zone;
-        c.drawText(zone, x + pad, base, paint);
-        String name = clip(t.name.toUpperCase(), w - 3 * pad - paint.measureText(zone));
+        c.drawText(left, x + pad, base, paint);
+        String name = clip(right.toUpperCase(), w - 3 * pad - paint.measureText(left));
         c.drawText(name, x + w - pad - paint.measureText(name), base, paint);
 
         float bottom = y + h - Math.max(4, h * 0.05f), room = bottom - base - label * 0.3f;
-        if (live) {
-            String number = String.valueOf(t.bpm);
-            paint.setTextSize(fit("888", w - 2 * pad, room / CAP));
+        if (number != null) {
+            paint.setTextSize(fit(widest, w - 2 * pad, room / CAP));
             // In a tall tile the number sits midway in the room below the name.
             float slack = Math.max(0, room - paint.getTextSize() * CAP);
             c.drawText(number, x + w - pad - paint.measureText(number), bottom - slack / 2, paint);
         } else {
-            paint.setTextSize(fit(t.note, w - 2 * pad, label * 1.1f));
-            c.drawText(t.note, x + (w - paint.measureText(t.note)) / 2,
+            paint.setTextSize(fit(note, w - 2 * pad, label * 1.1f));
+            c.drawText(note, x + (w - paint.measureText(note)) / 2,
                     bottom - (room - paint.getTextSize() * CAP) / 2, paint);
         }
     }

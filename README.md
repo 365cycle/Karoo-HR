@@ -3,6 +3,16 @@
 Shows the heart rate and zone of up to 6 runners on one page of a Hammerhead Karoo 2 and 3.
 Listens directly to ANT+ and Bluetooth heart rate straps. ANT+ needs the ANT+ Plugins Service on the Karoo.
 
+It also adds optional data fields with the Karoo's own speed as pace in min/km: current pace, average pace and lap pace.
+
+<img width="480" height="800" alt="app-multipleHR" src="https://github.com/user-attachments/assets/e1c78052-5cff-417a-8a37-b9bd7ffe599a" />  <img width="480" height="800" alt="app-multipleHR-profile" src="https://github.com/user-attachments/assets/e96235ef-6ea5-46c8-bf73-29b5b25256e8" />
+
+<img width="480" height="800" alt="app-on-profile" src="https://github.com/user-attachments/assets/65626e7d-7c4b-45b5-be32-b6c97664743c" /> <img width="480" height="800" alt="app-succesfullyinstalled" src="https://github.com/user-attachments/assets/8e78f4e9-6361-47e9-b4b7-ba7b815878c3" />
+
+
+
+
+
 - `./build.sh` builds `365cycle-HR.apk` (Ubuntu 24.04, packages listed in the script)
 - `./test.sh` runs the connection, zone and drawing code against simulated straps
 
@@ -10,10 +20,12 @@ Main files, in `src/main/java/nl/cycle365/hr`:
 
 - `HrHub` finds straps, connects, reconnects
 - `KarooLink` the heart rate the Karoo itself is using
+- `KarooConnection` gets data from the Karoo, used by `KarooLink` and `PaceSource`
+- `Pace` turns speed into m:ss per kilometre
 - `AntStraps` the ANT+ side, through Garmin's plugin library
 - `BoardRenderer` draws the tiles
 - `Zones` zone calculation; the percentages of max HR are at the top
-- `PackExtension` the data field for ride pages
+- `PackExtension` the data fields for ride pages
 - `LicenseActivity` what is allowed and what is not, shown in the app
 
 `build.sh` creates a signing key, `packhr.keystore`, if there is none. Keep it, and keep it private: an update only
