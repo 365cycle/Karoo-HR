@@ -3,6 +3,14 @@
 Shows the heart rate and zone of up to 6 runners on one page of a Hammerhead Karoo 2 and 3.
 Listens directly to ANT+ and Bluetooth heart rate straps. ANT+ needs the ANT+ Plugins Service on the Karoo.
 
+<img width="480" height="800" alt="app-multipleHR" src="https://github.com/user-attachments/assets/e1c78052-5cff-417a-8a37-b9bd7ffe599a" />  <img width="480" height="800" alt="app-multipleHR-profile" src="https://github.com/user-attachments/assets/e96235ef-6ea5-46c8-bf73-29b5b25256e8" />
+
+<img width="480" height="800" alt="app-on-profile" src="https://github.com/user-attachments/assets/65626e7d-7c4b-45b5-be32-b6c97664743c" /> <img width="480" height="800" alt="app-succesfullyinstalled" src="https://github.com/user-attachments/assets/8e78f4e9-6361-47e9-b4b7-ba7b815878c3" />
+
+
+
+
+
 - `./build.sh` builds `365cycle-HR.apk` (Ubuntu 24.04, packages listed in the script)
 - `./test.sh` runs the connection, zone and drawing code against simulated straps
 
